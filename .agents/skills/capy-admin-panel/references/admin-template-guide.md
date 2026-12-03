@@ -298,19 +298,22 @@ src/
   - Lebar `w-60` saat expanded dan `w-16` saat collapsed. Ikon `h-10 w-10 mx-auto` sejajar dengan logo `h-8 w-8`, dan link punya `title={label}` saat collapsed.
   - Latar `#f5f7f6` / `#151c2c`, dengan pill aktif `from-teal-600 to-emerald-600`.
   - Drawer mobile `w-64 max-w-[80vw]` dengan backdrop `bg-slate-950/60 backdrop-blur-xs`.
-  - **Urutan menu** (`navItems`, flat):
+  - **Urutan menu Sidebar**:
 
     | No | Menu | Ikon | Rute |
     | :- | :--- | :--- | :--- |
     | 1 | Dashboard | `IoHomeOutline` | `/admin/dashboard` |
-    | 2 | Pengguna | `IoPeopleOutline` | `/admin/users` |
-    | 3 | Produk | `IoCubeOutline` | `/admin/products` |
-    | 4 | Penjualan | `IoReceiptOutline` | `/admin/sales` |
-    | 5 | Target | `IoFlagOutline` | `/admin/targets` |
-    | 6 | Log Aktivitas | `IoDocumentTextOutline` | `/admin/activity-logs` |
-    | 7 | Laporan | `IoBarChartOutline` | `/admin/reports` |
-    | 8 | Peran & Izin | `IoShieldCheckmarkOutline` | `/admin/roles` |
-    | 9 | Pengaturan | `IoSettingsOutline` | `/admin/settings` |
+    | 2 | Produk | `IoCubeOutline` | `/admin/products` |
+    | 3 | Penjualan | `IoReceiptOutline` | `/admin/sales` |
+    | 4 | Target | `IoFlagOutline` | `/admin/targets` |
+    | 5 | Laporan | `IoBarChartOutline` | `/admin/reports` |
+    | 6 | **Pengaturan** *(dropdown)* | `IoSettingsOutline` | — |
+    | 6.1 | ↳ Pengguna | `IoPeopleOutline` | `/admin/users` |
+    | 6.2 | ↳ Peran & Izin | `IoShieldCheckmarkOutline` | `/admin/roles` |
+    | 6.3 | ↳ Log Aktivitas | `IoDocumentTextOutline` | `/admin/activity-logs` |
+    | 6.4 | ↳ Umum | `IoOptionsOutline` | `/admin/settings` |
+
+  - Ikon menu memakai warna aksen lembut (`teal`, `sky`, `emerald`, `amber`, `indigo`) dan otomatis berubah menjadi `text-white` saat item aktif.
 
 - **`Navbar.tsx`**:
   - Tinggi `h-14` dengan garis aksen gradien 2px.
@@ -450,7 +453,7 @@ Buatkan source code lengkap proyek Web Admin "Capy Admin Panel" menggunakan Reac
 
 3. Layout & Navigasi:
    - AuthLayout (dot-matrix, header absolut) + InitialAuthPage (logo, appName non-heading, Spinner tanpa progress bar) + LoginPage (split 2 kolom, show/hide password).
-   - AdminLayout (`h-screen overflow-hidden`) + Sidebar flat: Dashboard, Pengguna, Produk, Penjualan, Target, Log Aktivitas, Laporan, Peran & Izin, Pengaturan. Navbar h-14 dengan kontrol h-8 + Tooltip, jam live, Ubah Kata Sandi, dan Logout.
+   - AdminLayout (`h-screen overflow-hidden`) + Sidebar: Dashboard, Produk, Penjualan, Target, Laporan, dan dropdown Pengaturan (Pengguna, Peran & Izin, Log Aktivitas, Umum). Navbar h-14 dengan kontrol h-8 + Tooltip, jam live, Ubah Kata Sandi, dan Logout.
 
 4. Halaman & Data:
    - `isActive: 'Y' | 'N'` (Aktif/Nonaktif; di Penjualan `'N'` = Void). Jangan masukkan `isActive` ke Form; ubah status lewat tombol gembok dengan konfirmasi.

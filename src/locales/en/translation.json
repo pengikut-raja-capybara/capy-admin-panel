@@ -15,6 +15,7 @@
     "reports": "Reports",
     "roles": "Roles & Access",
     "settings": "Settings",
+    "settingsGeneral": "General",
     "logout": "Logout",
     "toggleSidebar": "Collapse / Expand Sidebar",
     "currentTime": "Current System Time",
@@ -315,7 +316,7 @@
     "code": "404",
     "title": "Page Not Found",
     "description": "Sorry, the page you are looking for does not exist or has been moved.",
-    "backToDashboard": "Back to Dashboard"
+    "backToHome": "Back to Home"
   },
   "sales": {
     "title": "Sales Management",

@@ -41,10 +41,10 @@ export function NotFoundPage() {
           <Button
             variant="primary"
             size="md"
-            onClick={() => navigate('/admin/dashboard', { replace: true })}
+            onClick={() => navigate('/', { replace: true })}
             leftIcon={<IoArrowBack className="h-4 w-4" />}
           >
-            {t('notFound.backToDashboard')}
+            {t('notFound.backToHome')}
           </Button>
         </div>
       </section>

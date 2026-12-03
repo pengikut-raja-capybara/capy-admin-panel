@@ -1,17 +1,20 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   IoBarChartOutline,
+  IoChevronDownOutline,
   IoClose,
   IoCubeOutline,
   IoDocumentTextOutline,
   IoFlagOutline,
   IoHomeOutline,
+  IoOptionsOutline,
   IoPeopleOutline,
   IoReceiptOutline,
   IoSettingsOutline,
   IoShieldCheckmarkOutline,
 } from 'react-icons/io5';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import { themeConfig } from '@/config/themeConfig';
 import { setMobileSidebarOpen } from '@/features/ui/uiSlice';
@@ -19,32 +22,78 @@ import { setMobileSidebarOpen } from '@/features/ui/uiSlice';
 export function Sidebar() {
   const { t } = useTranslation();
   const dispatch = useAppDispatch();
+  const { pathname } = useLocation();
   const isCollapsed = useAppSelector((s) => s.ui.isSidebarCollapsed);
   const isMobileOpen = useAppSelector((s) => s.ui.isMobileSidebarOpen);
 
-  const navItems = [
-    { to: '/admin/dashboard', label: t('nav.dashboard'), icon: IoHomeOutline },
-    { to: '/admin/users', label: t('nav.users'), icon: IoPeopleOutline },
-    { to: '/admin/products', label: t('nav.products'), icon: IoCubeOutline },
-    { to: '/admin/sales', label: t('nav.sales'), icon: IoReceiptOutline },
-    { to: '/admin/targets', label: t('nav.targets'), icon: IoFlagOutline },
+  const primaryItems = [
     {
-      to: '/admin/activity-logs',
-      label: t('nav.activityLogs'),
-      icon: IoDocumentTextOutline,
+      to: '/admin/dashboard',
+      label: t('nav.dashboard'),
+      icon: IoHomeOutline,
+      iconColor: 'text-teal-600 dark:text-teal-400',
     },
-    { to: '/admin/reports', label: t('nav.reports'), icon: IoBarChartOutline },
+    {
+      to: '/admin/products',
+      label: t('nav.products'),
+      icon: IoCubeOutline,
+      iconColor: 'text-sky-600 dark:text-sky-400',
+    },
+    {
+      to: '/admin/sales',
+      label: t('nav.sales'),
+      icon: IoReceiptOutline,
+      iconColor: 'text-emerald-600 dark:text-emerald-400',
+    },
+    {
+      to: '/admin/targets',
+      label: t('nav.targets'),
+      icon: IoFlagOutline,
+      iconColor: 'text-amber-600 dark:text-amber-400',
+    },
+    {
+      to: '/admin/reports',
+      label: t('nav.reports'),
+      icon: IoBarChartOutline,
+      iconColor: 'text-indigo-600 dark:text-indigo-400',
+    },
+  ];
+
+  const settingsItems = [
+    {
+      to: '/admin/users',
+      label: t('nav.users'),
+      icon: IoPeopleOutline,
+      iconColor: 'text-sky-600 dark:text-sky-400',
+    },
     {
       to: '/admin/roles',
       label: t('nav.roles'),
       icon: IoShieldCheckmarkOutline,
+      iconColor: 'text-indigo-600 dark:text-indigo-400',
     },
-    { to: '/admin/settings', label: t('nav.settings'), icon: IoSettingsOutline },
+    {
+      to: '/admin/activity-logs',
+      label: t('nav.activityLogs'),
+      icon: IoDocumentTextOutline,
+      iconColor: 'text-amber-600 dark:text-amber-400',
+    },
+    {
+      to: '/admin/settings',
+      label: t('nav.settingsGeneral'),
+      icon: IoOptionsOutline,
+      iconColor: 'text-teal-600 dark:text-teal-400',
+    },
   ];
+
+  const isSettingsActive = settingsItems.some(
+    (item) => pathname === item.to || pathname.startsWith(`${item.to}/`),
+  );
+  const [isSettingsOpen, setIsSettingsOpen] = useState(isSettingsActive);
 
   const renderLinks = (collapsed: boolean) => (
     <nav className="flex-1 px-3 py-4 space-y-1.5">
-      {navItems.map((item) => {
+      {primaryItems.map((item) => {
         const Icon = item.icon;
         return (
           <NavLink
@@ -64,11 +113,106 @@ export function Sidebar() {
             }
             title={collapsed ? item.label : undefined}
           >
-            <Icon className="h-5 w-5 shrink-0 transition-transform duration-150 group-hover:scale-105" />
-            {!collapsed && <span className="truncate">{item.label}</span>}
+            {({ isActive }) => (
+              <>
+                <Icon
+                  className={`h-5 w-5 shrink-0 transition-transform duration-150 group-hover:scale-105 ${
+                    isActive ? 'text-white' : item.iconColor
+                  }`}
+                />
+                {!collapsed && <span className="truncate">{item.label}</span>}
+              </>
+            )}
           </NavLink>
         );
       })}
+
+      {/* Collapsible Settings Group */}
+      <div className="pt-1">
+        <button
+          type="button"
+          onClick={() => setIsSettingsOpen((prev) => !prev)}
+          aria-expanded={isSettingsOpen}
+          title={collapsed ? t('nav.settings') : undefined}
+          className={`group w-full flex items-center rounded-xl text-sm font-semibold transition-all duration-150 cursor-pointer ${
+            collapsed
+              ? 'h-10 w-10 mx-auto justify-center p-0'
+              : 'justify-between gap-3 px-3 py-2.5'
+          } ${
+            isSettingsActive && !isSettingsOpen
+              ? 'bg-gradient-to-r from-teal-600 to-emerald-600 text-white shadow-sm shadow-teal-700/20'
+              : isSettingsActive
+                ? 'bg-teal-50/90 text-teal-800 dark:bg-teal-950/50 dark:text-teal-300'
+                : 'text-slate-600 dark:text-slate-300 hover:bg-teal-50 dark:hover:bg-slate-800 hover:text-teal-700 dark:hover:text-teal-300'
+          }`}
+        >
+          <span className="flex items-center gap-3 min-w-0">
+            <IoSettingsOutline
+              className={`h-5 w-5 shrink-0 transition-transform duration-150 group-hover:scale-105 ${
+                isSettingsActive && !isSettingsOpen
+                  ? 'text-white'
+                  : 'text-teal-600 dark:text-teal-400'
+              }`}
+            />
+            {!collapsed && (
+              <span className="truncate">{t('nav.settings')}</span>
+            )}
+          </span>
+          {!collapsed && (
+            <IoChevronDownOutline
+              className={`h-4 w-4 shrink-0 transition-transform duration-150 ${
+                isSettingsOpen ? 'rotate-180' : ''
+              }`}
+            />
+          )}
+        </button>
+
+        {isSettingsOpen && (
+          <div
+            className={
+              collapsed
+                ? 'mt-1.5 space-y-1'
+                : 'mt-1 ml-4 pl-2.5 border-l border-[#d2dbd8] dark:border-slate-700/80 space-y-1'
+            }
+          >
+            {settingsItems.map((item) => {
+              const Icon = item.icon;
+              return (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  onClick={() => dispatch(setMobileSidebarOpen(false))}
+                  className={({ isActive }) =>
+                    `group flex items-center rounded-xl text-[13px] font-semibold transition-all duration-150 ${
+                      collapsed
+                        ? 'h-9 w-9 mx-auto justify-center p-0'
+                        : 'gap-2.5 px-3 py-2'
+                    } ${
+                      isActive
+                        ? 'bg-gradient-to-r from-teal-600 to-emerald-600 text-white shadow-sm shadow-teal-700/20'
+                        : 'text-slate-600 dark:text-slate-300 hover:bg-teal-50 dark:hover:bg-slate-800 hover:text-teal-700 dark:hover:text-teal-300'
+                    }`
+                  }
+                  title={collapsed ? item.label : undefined}
+                >
+                  {({ isActive }) => (
+                    <>
+                      <Icon
+                        className={`h-4 w-4 shrink-0 transition-transform duration-150 group-hover:scale-105 ${
+                          isActive ? 'text-white' : item.iconColor
+                        }`}
+                      />
+                      {!collapsed && (
+                        <span className="truncate">{item.label}</span>
+                      )}
+                    </>
+                  )}
+                </NavLink>
+              );
+            })}
+          </div>
+        )}
+      </div>
     </nav>
   );
 

@@ -15,6 +15,7 @@
     "reports": "Laporan",
     "roles": "Peran & Akses",
     "settings": "Pengaturan",
+    "settingsGeneral": "Umum",
     "logout": "Keluar",
     "toggleSidebar": "Ciutkan / Lebarkan Sidebar",
     "currentTime": "Waktu Sistem Saat Ini",
@@ -315,7 +316,7 @@
     "code": "404",
     "title": "Halaman Tidak Ditemukan",
     "description": "Maaf, halaman yang Anda cari tidak tersedia atau telah dipindahkan.",
-    "backToDashboard": "Kembali ke Dashboard"
+    "backToHome": "Kembali ke Halaman Utama"
   },
   "sales": {
     "title": "Manajemen Penjualan",
