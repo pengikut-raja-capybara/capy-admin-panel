@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f766e" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg)" />
+  <!-- Small Side-Tucked Capybara Ears -->
+  <ellipse cx="16.5" cy="24.5" rx="4" ry="5" transform="rotate(-18 16.5 24.5)" fill="#8B5228" />
+  <ellipse cx="47.5" cy="24.5" rx="4" ry="5" transform="rotate(18 47.5 24.5)" fill="#8B5228" />
+  <!-- Capybara Loaf Head -->
+  <rect x="13" y="21" width="38" height="30" rx="13" fill="#C68642" />
+  <!-- Iconic Yuzu Orange on Head -->
+  <circle cx="32" cy="17.5" r="5.5" fill="#F97316" />
+  <path d="M32 12C33.8 10 36.2 10.2 36.8 12.2C34.8 12.8 33 12.6 32 12Z" fill="#22C55E" />
+  <!-- Chill Horizontal Capybara Eyes -->
+  <path d="M19.5 31.5H24.5" stroke="#2D1B0E" stroke-width="2.4" stroke-linecap="round" />
+  <path d="M39.5 31.5H44.5" stroke="#2D1B0E" stroke-width="2.4" stroke-linecap="round" />
+  <!-- Darker Brown Snout Patch & Y-Nose (No Pig Nostrils) -->
+  <ellipse cx="32" cy="40.5" rx="10.5" ry="7.5" fill="#8B5228" />
+  <path d="M32 36.5V41M32 41L29 43.5M32 41L35 43.5" stroke="#2D1B0E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
