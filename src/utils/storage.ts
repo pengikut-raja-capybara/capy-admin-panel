@@ -12,6 +12,7 @@ export const STORAGE_KEYS = {
   LANGUAGE: 'ui_language',
   TABLE_LIMIT: 'ui_table_limit',
   CURRENCY_UNIT: 'ui_currency_unit',
+  DEVICE_ID: 'ui_device_id',
 } as const;
 
 export const storage = {

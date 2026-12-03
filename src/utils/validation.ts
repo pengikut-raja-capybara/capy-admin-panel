@@ -19,7 +19,7 @@ export const INPUT_PATTERNS = {
   EMAIL: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/,
   NAME: /^[\p{L}\p{N}\s.'-]+$/u,
   SKU: /^[A-Z0-9_-]+$/,
-  SAFE_TEXT: /^[\p{L}\p{N}\s.,'&"()/-]+$/u,
+  SAFE_TEXT: /^[\p{L}\p{N}\s.,'&"()/%+-]+$/u,
   NO_ANGLE_BRACKETS: /^[^<>`]+$/,
 } as const;
 

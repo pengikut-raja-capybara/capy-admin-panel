@@ -412,16 +412,17 @@ src/
 ### A. LocalForage (`src/utils/storage.ts`)
 
 - Wrapper generik `getItem<T>`, `setItem<T>`, `removeItem`, dan `clear` dengan `localforage.config({ name: 'CapyAdminPanel', storeName: 'admin_store' })`.
-- **`STORAGE_KEYS`**: `auth_token`, `auth_user`, `ui_theme_mode`, `ui_language`, `ui_table_limit`, `ui_currency_unit`.
+- **`STORAGE_KEYS`**: `auth_token`, `auth_user`, `ui_theme_mode`, `ui_language`, `ui_table_limit`, `ui_currency_unit`, `ui_device_id`.
 
 ### B. Axios (`src/api/axiosInstance.ts` & `endpoints.ts`)
 
 - `baseURL`: `import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api'`.
-- `endpoints.ts` memuat konstanta untuk **setiap** modul (AUTH, USERS, PRODUCTS, SALES, TARGETS, ROLES, ACTIVITY_LOGS, REPORTS).
-- **Request Interceptor** menyisipkan `Authorization: Bearer ${token}` dan `Accept-Language: ${lang || 'id'}`.
+- `endpoints.ts` memuat konstanta lengkap untuk **setiap** modul (`AUTH`, `DASHBOARD`, `USERS`, `ROLES`, `PRODUCTS`, `SALES`, `TARGETS`, `ACTIVITY_LOGS`, `REPORTS`, `SETTINGS`, `UPLOADS`).
+- **Request Interceptor** menyisipkan `Authorization: Bearer ${token}`, `Accept-Language: ${lang || 'id'}`, dan `X-Device-Id` (FingerprintJS `visitorId` dengan fallback `localforage`).
 - **Response Interceptor**:
-  - `401`: bersihkan sesi, tampilkan `alertError`, lalu redirect ke `/auth/login`.
-  - `403`: `toastError(t('errors.forbidden'))` tanpa logout.
+  - `401` (kecuali `/auth/login`): bersihkan sesi, tampilkan `alertError`, lalu redirect ke `/auth/login`.
+  - `403`: `toastError` pesan backend atau `errors.forbidden` tanpa logout.
+  - `422` / `409`: `toastError(extractApiErrorMessage(error))` untuk menampilkan detail error validasi backend.
   - `500+` / Network Error: `toastError` yang aman, tanpa mengekspos detail internal.
 - Setiap asyncThunk menyertakan **mock data fallback** agar aplikasi bisa langsung dicoba dengan `bun run dev`.
 
