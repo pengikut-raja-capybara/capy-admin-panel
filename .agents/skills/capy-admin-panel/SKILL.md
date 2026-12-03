@@ -38,7 +38,7 @@ Follow the full architecture specification in `references/admin-template-guide.m
 
 - **Form Pattern by Complexity**:
   - 2–8 fields → Modal (`[Module]Modal.tsx` + `[Module]ImportModal.tsx`) opened with a `key` prop.
-  - > 8 fields or line items → Full pages (`[Module]FormPage.tsx`, `[Module]DetailPage.tsx` with `Aksi ▾` dropdown, `[Module]ImportPage.tsx`).
+  - > 8 fields or line items → Full pages (`[Module]FormPage.tsx`, `[Module]DetailPage.tsx` with `Aksi ▾` dropdown, `[Module]ImportPage.tsx`). Always auto-fetch in `useEffect` and show `<Spinner />` when opened directly via deep-link/refresh while Redux state is empty.
   - Read-only audit/log → Table without `onAdd` + view-only detail modal.
 - **Status Field (`isActive: 'Y' | 'N'`)**:
   - Never include `isActive` in Create/Edit forms.

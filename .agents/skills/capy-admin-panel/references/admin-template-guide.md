@@ -218,7 +218,8 @@ src/
    - Header berwarna `themeConfig.colors.primary`, sel diberi border, dan lebar kolom _auto-fit_.
    - Tombol Ekspor wajib menampilkan `isLoading={isExporting}` (_disabled_ + spinner).
 2. **Impor (`excelImport.ts`)**:
-   - Sediakan **Unduh Template `.xlsx`**. Kolom dengan pilihan tetap (mis. `role`, `category`, `unit`, `paymentMethod`) otomatis mendapat sheet **`Referensi`** dan **`dataValidation`** (`type: 'list'`, `errorStyle: 'stop'`) di baris `2–500`.
+   - Sediakan **Unduh Template `.xlsx`**. Setiap kolom yang memiliki pilihan tetap (mis. `role`, `category`, `unit`, `paymentMethod`) **maupun** merujuk ke data master/menu lain di aplikasi (mis. `productName` dari menu Produk, `role` dari menu Peran, atau field relasi yang di form memakai `<Select>`) **wajib** mengisi properti `options` pada `ImportTemplateColumn` agar otomatis masuk ke sheet **`Referensi`** dan mendapat **`dataValidation`** (`type: 'list'`, `errorStyle: 'stop'`) di baris `2–500`.
+   - Untuk data referensi dinamis dari menu lain (contoh: daftar produk pada `SalesImportPage`), muat data master saat halaman dibuka (mis. `fetchProducts('ALL')`, serta fallback fetch saat klik Unduh Template jika store masih kosong), isi `options` dari data aktif (atau semua data jika belum ada yang aktif), dan petakan kembali ID relasinya (mis. `productId`) saat menyimpan hasil impor.
    - Data hasil unggahan wajib tampil di **tabel pratinjau yang bisa diedit inline**, lengkap dengan validasi real-time per baris dan tombol hapus baris sebelum disimpan.
 
 ### G. Ekspor Laporan PDF & Excel Multi-Sheet (`src/utils/reportExport.ts`)
@@ -340,8 +341,8 @@ src/
 | **Laporan Analitik** | `ReportsPage.tsx` | Lihat §5C. |
 | **Daftar Data Utama** | `[Module]ListPage.tsx` | `h-full flex flex-col`, dengan `TablePageHeader` di atas dan `DataGrid` (`flex-1`). |
 | **Input Singkat (2–8 Field)** | `[Module]Modal.tsx` | Tanpa pindah rute dan **tanpa field `isActive`**. Impor memakai `[Module]ImportModal.tsx`. Contoh: Pengguna, Target. |
-| **Input Rumit (> 8 Field / Line Items)** | `[Module]FormPage.tsx` | Rute `/create` dan `/:id/edit`, tanpa tombol kembali, tanpa field `isActive`. Setelah create kembali ke list; setelah edit kembali ke detail. Penjualan memakai editor _line items_. |
-| **Tampilan Rincian** | `[Module]DetailPage.tsx` | Peletakan field identik dengan FormPage. Dropdown **`Aksi ▾`** (`Ubah`, `Aktifkan/Nonaktifkan`, `Hapus`). Penjualan memakai `Lanjut Tahap` dan `Void`. |
+| **Input Rumit (> 8 Field / Line Items)** | `[Module]FormPage.tsx` | Rute `/create` dan `/:id/edit`, tanpa tombol kembali, tanpa field `isActive`. Setelah create kembali ke list; setelah edit kembali ke detail. Penjualan memakai editor _line items_. Wajib auto-fetch data bila dibuka langsung (deep-link/refresh) saat state Redux masih kosong dan tampilkan `<Spinner />` selama loading. |
+| **Tampilan Rincian** | `[Module]DetailPage.tsx` | Peletakan field identik dengan FormPage. Dropdown **`Aksi ▾`** (`Ubah`, `Aktifkan/Nonaktifkan`, `Hapus`). Penjualan memakai `Lanjut Tahap` dan `Void`. Wajib auto-fetch data bila dibuka langsung (deep-link/refresh) saat state Redux masih kosong. |
 | **Impor Halaman Khusus** | `[Module]ImportPage.tsx` | Untuk modul yang memiliki DetailPage, lengkap dengan pratinjau edit inline. |
 | **Data Periodik (Kartu)** | `TargetsListPage.tsx` | Tanpa DataGrid: pemilih tahun dan grid 12 kartu bulan (`grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`). Header menampilkan total tahunan & bulan terisi. Validasi `targets.duplicatePeriod`. |
 | **Matriks Izin** | `RoleFormPage` / `RoleDetailPage` | Matriks modul (`ROLE_MODULES`) × aksi (`view, create, edit, delete, void, advanceStatus, export, import`), sesuai `supportedActions` tiap modul. |

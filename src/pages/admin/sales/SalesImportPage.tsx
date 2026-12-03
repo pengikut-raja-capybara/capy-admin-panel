@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, type ChangeEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type ChangeEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   IoCloudUploadOutline,
@@ -8,9 +8,10 @@ import {
   IoTrashOutline,
 } from 'react-icons/io5';
 import { useNavigate } from 'react-router-dom';
-import { useAppDispatch } from '@/app/hooks';
+import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import { Button } from '@/components/common/Button';
 import { Input } from '@/components/common/Input';
+import { fetchProducts } from '@/features/products/productsSlice';
 import { importSales } from '@/features/sales/salesSlice';
 import type { PaymentMethod, SaleFormPayload } from '@/features/sales/salesTypes';
 import { alertError, toastSuccess } from '@/utils/alert';
@@ -57,65 +58,82 @@ export function SalesImportPage() {
   const [fileName, setFileName] = useState('');
   const [isImporting, setIsImporting] = useState(false);
 
+  const products = useAppSelector((s) => s.products.items);
+
+  useEffect(() => {
+    if (products.length === 0) {
+      void dispatch(fetchProducts('ALL'));
+    }
+  }, [dispatch, products.length]);
+
+  const productOptions = useMemo(() => {
+    const active = products.filter((p) => p.isActive === 'Y').map((p) => p.name);
+    return active.length > 0 ? active : products.map((p) => p.name);
+  }, [products]);
+
+  const buildTemplateColumns = (options: string[]) => [
+    {
+      header: t('sales.invoiceNo'),
+      key: 'invoiceNo',
+      sample: 'SLS-2026-010',
+      width: 18,
+    },
+    {
+      header: t('sales.saleDate'),
+      key: 'saleDate',
+      sample: '2026-12-03',
+      width: 15,
+    },
+    {
+      header: t('sales.customerName'),
+      key: 'customerName',
+      sample: 'Budi Santoso',
+      width: 24,
+    },
+    {
+      header: t('sales.customerEmail'),
+      key: 'customerEmail',
+      sample: 'budi@example.com',
+      width: 26,
+    },
+    {
+      header: t('sales.paymentMethod'),
+      key: 'paymentMethod',
+      sample: 'Transfer',
+      width: 18,
+      options: ALLOWED_PAYMENT_METHODS,
+    },
+    {
+      header: t('sales.product'),
+      key: 'productName',
+      sample: options[0] ?? 'Mechanical Keyboard K8',
+      width: 26,
+      ...(options.length > 0 ? { options } : {}),
+    },
+    {
+      header: t('sales.qty'),
+      key: 'qty',
+      sample: 2,
+      width: 10,
+    },
+    {
+      header: t('sales.unitPrice'),
+      key: 'unitPrice',
+      sample: 1250000,
+      width: 16,
+    },
+    {
+      header: t('sales.notes'),
+      key: 'notes',
+      sample: 'Pengiriman reguler',
+      width: 30,
+    },
+  ];
+
   const templateColumns = useMemo(
-    () => [
-      {
-        header: t('sales.invoiceNo'),
-        key: 'invoiceNo',
-        sample: 'SLS-2026-010',
-        width: 18,
-      },
-      {
-        header: t('sales.saleDate'),
-        key: 'saleDate',
-        sample: '2026-12-03',
-        width: 15,
-      },
-      {
-        header: t('sales.customerName'),
-        key: 'customerName',
-        sample: 'Budi Santoso',
-        width: 24,
-      },
-      {
-        header: t('sales.customerEmail'),
-        key: 'customerEmail',
-        sample: 'budi@example.com',
-        width: 26,
-      },
-      {
-        header: t('sales.paymentMethod'),
-        key: 'paymentMethod',
-        sample: 'Transfer',
-        width: 18,
-        options: ALLOWED_PAYMENT_METHODS,
-      },
-      {
-        header: t('sales.product'),
-        key: 'productName',
-        sample: 'Mechanical Keyboard K8',
-        width: 26,
-      },
-      {
-        header: t('sales.qty'),
-        key: 'qty',
-        sample: 2,
-        width: 10,
-      },
-      {
-        header: t('sales.unitPrice'),
-        key: 'unitPrice',
-        sample: 1250000,
-        width: 16,
-      },
-      {
-        header: t('sales.notes'),
-        key: 'notes',
-        sample: 'Pengiriman reguler',
-        width: 30,
-      },
-    ],
-    [t],
+    () => buildTemplateColumns(productOptions),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [t, productOptions],
   );
 
   const validateRow = (row: EditableSaleRow) => ({
@@ -148,10 +166,23 @@ export function SalesImportPage() {
   );
 
   const handleDownloadTemplate = async () => {
+    let cols = templateColumns;
+    if (products.length === 0) {
+      try {
+        const fetched = await dispatch(fetchProducts('ALL')).unwrap();
+        const active = fetched
+          .filter((p) => p.isActive === 'Y')
+          .map((p) => p.name);
+        const opts = active.length > 0 ? active : fetched.map((p) => p.name);
+        cols = buildTemplateColumns(opts);
+      } catch {
+        // Fallback to columns without product options if fetch fails
+      }
+    }
     await downloadImportTemplate({
       filename: 'template-impor-penjualan.xlsx',
       sheetName: 'Sales',
-      columns: templateColumns,
+      columns: cols,
     });
     void toastSuccess(t('table.exportSuccess'));
   };
@@ -220,7 +251,12 @@ export function SalesImportPage() {
           items: [
             {
               id: `imp-item-${Date.now()}-${idx}`,
-              productId: `imp-prod-${idx + 1}`,
+              productId:
+                products.find(
+                  (p) =>
+                    p.name.trim().toLowerCase() ===
+                    row.productName.trim().toLowerCase(),
+                )?.id ?? `imp-prod-${idx + 1}`,
               productName: row.productName.trim(),
               qty,
               unitPrice,
