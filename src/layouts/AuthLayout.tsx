@@ -1,5 +1,5 @@
 import { IoMoonOutline, IoSunnyOutline } from 'react-icons/io5';
-import { Outlet } from 'react-router-dom';
+import { Outlet } from 'react-router';
 import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import { Button } from '@/components/common/Button';
 import { LanguageSwitch } from '@/components/common/LanguageSwitch';

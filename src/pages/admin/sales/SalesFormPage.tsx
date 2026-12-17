@@ -9,7 +9,7 @@ import {
   IoSaveOutline,
   IoTrashOutline,
 } from 'react-icons/io5';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import { Button } from '@/components/common/Button';
 import { FormField } from '@/components/common/FormField';

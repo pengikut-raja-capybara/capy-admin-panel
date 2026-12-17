@@ -8,7 +8,7 @@ import {
   IoShieldCheckmarkOutline,
   IoTrashOutline,
 } from 'react-icons/io5';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import type { ColDef, ICellRendererParams } from 'ag-grid-community';
 import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import { Button } from '@/components/common/Button';

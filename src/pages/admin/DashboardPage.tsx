@@ -11,7 +11,7 @@ import {
   IoStatsChartOutline,
   IoTrendingUp,
 } from 'react-icons/io5';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { useAppSelector } from '@/app/hooks';
 import { BarChartCard } from '@/components/charts/BarChartCard';
 import { Button } from '@/components/common/Button';

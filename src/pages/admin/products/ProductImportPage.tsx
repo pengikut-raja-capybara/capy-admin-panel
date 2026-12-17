@@ -7,7 +7,7 @@ import {
   IoSaveOutline,
   IoTrashOutline,
 } from 'react-icons/io5';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { useAppDispatch } from '@/app/hooks';
 import { Button } from '@/components/common/Button';
 import { Input } from '@/components/common/Input';

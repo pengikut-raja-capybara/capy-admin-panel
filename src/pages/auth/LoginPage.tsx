@@ -9,7 +9,7 @@ import {
   IoMailOutline,
   IoStatsChartOutline,
 } from 'react-icons/io5';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import { Button } from '@/components/common/Button';
 import { FormField } from '@/components/common/FormField';

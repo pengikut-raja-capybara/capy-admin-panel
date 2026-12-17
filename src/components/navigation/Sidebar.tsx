@@ -14,7 +14,7 @@ import {
   IoSettingsOutline,
   IoShieldCheckmarkOutline,
 } from 'react-icons/io5';
-import { NavLink, useLocation } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router';
 import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import { themeConfig } from '@/config/themeConfig';
 import { setMobileSidebarOpen } from '@/features/ui/uiSlice';

@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { BrowserRouter, useLocation } from 'react-router-dom';
+import { BrowserRouter, useLocation } from 'react-router';
 import { useAppDispatch } from '@/app/hooks';
 import { themeConfig } from '@/config/themeConfig';
 import { initializeAuth } from '@/features/auth/authSlice';
